@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlpaneldata"
+version = "0.1.0"
+description = "ML / Econometric Panel-Data Library: Interpretable Neural Networks with Persistent Change Filters and Deep Neural Panel Estimation, with full pre/post tests, diagnostics, tables and plots."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Dr Merwan Roudane", email = "merwanroudane920@gmail.com" },
+]
+keywords = [
+    "panel data", "machine learning", "neural networks", "econometrics",
+    "fixed effects", "random effects", "interpretable ML",
+    "persistent change filter", "hybrid models", "diagnostics"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.22",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "scikit-learn>=1.1",
+    "statsmodels>=0.13",
+    "matplotlib>=3.5",
+    "seaborn>=0.12",
+    "torch>=1.13",
+    "tabulate>=0.9",
+    "linearmodels>=4.27",
+    "tqdm>=4.64",
+]
+
+[project.urls]
+Homepage    = "https://github.com/merwanroudane/mlpaneldata"
+Repository  = "https://github.com/merwanroudane/mlpaneldata"
+Issues      = "https://github.com/merwanroudane/mlpaneldata/issues"
+
+[tool.setuptools.packages.find]
+where    = ["."]
+include  = ["mlpaneldata*"]
