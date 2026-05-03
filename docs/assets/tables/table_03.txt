@@ -1,0 +1,26 @@
+
+📊 Augmented Dickey-Fuller (ADF) Test per Country
+=======================================================
+unit  adf_stat  pvalue  stationary
+ AUS   -3.3813  0.0116        True
+ BRA   -3.4395  0.0097        True
+ CAN  -13.3670  0.0000        True
+ CHL   -3.7996  0.0029        True
+ CHN  -16.6192  0.0000        True
+ DEU   -6.1670  0.0000        True
+ FRA   -2.4454  0.1293       False
+ GBR  -10.7213  0.0000        True
+ IDN   -2.0302  0.2735       False
+ IND   -2.8610  0.0501       False
+ ITA  -34.7206  0.0000        True
+ JPN   -3.5937  0.0059        True
+ KOR   -3.5658  0.0064        True
+ MEX   -2.6246  0.0880       False
+ MYS  -15.6832  0.0000        True
+ NLD  -31.7722  0.0000        True
+ POL   -1.4446  0.5607       False
+ TUR   -3.1643  0.0221        True
+ USA   -3.2441  0.0176        True
+ ZAF   -3.7154  0.0039        True
+
+→ 15/20 units show stationarity at 5% level

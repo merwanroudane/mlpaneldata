@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mlpaneldata — Hybrid ML/Econometric Panel Data Library</title>
+<meta name="description" content="A Python library for hybrid machine-learning and econometric panel data estimation. By Dr Merwan Roudane.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<header class="hero">
+  <div class="container">
+    <div class="badge">v0.1.0 · Published on PyPI</div>
+    <h1>mlpaneldata</h1>
+    <p class="subtitle">Hybrid Machine-Learning / Econometric Panel-Data Library</p>
+    <p class="author">By <strong>Dr Merwan Roudane</strong></p>
+    <div class="hero-links">
+      <a href="https://pypi.org/project/mlpaneldata/" class="btn btn-primary">📦 pip install mlpaneldata</a>
+      <a href="https://github.com/merwanroudane/mlpaneldata" class="btn btn-outline">⭐ GitHub</a>
+      <a href="https://github.com/merwanroudane/mlpaneldata/blob/main/mlpaneldata_complete_tutorial_executed.ipynb" class="btn btn-outline">📓 Tutorial Notebook</a>
+    </div>
+    <div class="install-cmd">
+      <code>pip install mlpaneldata</code>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ KEY FEATURES ═══════════════════ -->
+<section class="features" id="features">
+  <div class="container">
+    <h2>Key Features</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📐</div>
+        <h3>5 Linear Estimators</h3>
+        <p>Pooled OLS, Fixed Effects, Random Effects (Swamy–Arora), Mundlak CRE, and First Differences — all with a unified scikit-learn-style API.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>3 Neural Estimators</h3>
+        <p>Deep NN Panel (Chronopoulos et al., 2023), Interpretable NN with Persistent Change Filter (Yang et al., 2020), and Hybrid Linear+NN.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧪</div>
+        <h3>24+ Statistical Tests</h3>
+        <p>16+ pre-estimation tests (Hausman, Pesaran CD, IPS unit root, RESET, ...) and 8 post-estimation tests with a single function call.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>11 Plot Types + Dashboard</h3>
+        <p>Residual diagnostics, PDP/ICE, PCF trajectories, coefficient stability, heterogeneity analysis, and a 9-panel master dashboard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Publication Tables</h3>
+        <p>Side-by-side regression tables with significance stars, model fit summaries, and diagnostic tables — ready for journals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Automated Reports</h3>
+        <p>Generate complete Markdown reports bundling pre-tests, models, post-tests, and all visualisations with one fluent API call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ QUICK START ═══════════════════ -->
+<section class="quickstart" id="quickstart">
+  <div class="container">
+    <h2>Quick Start</h2>
+    <div class="code-block">
+<pre><code><span class="kw">from</span> mlpaneldata.data <span class="kw">import</span> simulate_panel
+<span class="kw">from</span> mlpaneldata.models <span class="kw">import</span> FixedEffects, DNNPanel, HybridPanel
+<span class="kw">from</span> mlpaneldata.tests <span class="kw">import</span> full_pretest_suite, full_posttest_suite
+<span class="kw">from</span> mlpaneldata.plots <span class="kw">import</span> diagnostic_dashboard
+<span class="kw">from</span> mlpaneldata.tables <span class="kw">import</span> regression_table
+
+<span class="cm"># Generate panel data</span>
+df = simulate_panel(n_units=30, n_periods=40, n_features=5, nonlinear=True)
+
+<span class="cm"># Pre-estimation tests (16+ diagnostics)</span>
+pre = full_pretest_suite(df, y=<span class="st">"y"</span>, X=[<span class="st">"x1"</span>,<span class="st">"x2"</span>,<span class="st">"x3"</span>,<span class="st">"x4"</span>,<span class="st">"x5"</span>])
+<span class="kw">print</span>(pre.summary())
+
+<span class="cm"># Fit models</span>
+fe = FixedEffects().fit(df, y=<span class="st">"y"</span>, X=[<span class="st">"x1"</span>,<span class="st">"x2"</span>,<span class="st">"x3"</span>,<span class="st">"x4"</span>,<span class="st">"x5"</span>])
+hybrid = HybridPanel(linear_part=<span class="st">"within"</span>, nn_part=<span class="st">"dnn_panel"</span>,
+                     nn_kwargs=<span class="kw">dict</span>(hidden=(32,32), epochs=150)).fit(
+                     df, y=<span class="st">"y"</span>, X=[<span class="st">"x1"</span>,<span class="st">"x2"</span>,<span class="st">"x3"</span>,<span class="st">"x4"</span>,<span class="st">"x5"</span>])
+
+<span class="cm"># Regression table + dashboard</span>
+<span class="kw">print</span>(regression_table([fe, hybrid]))
+diagnostic_dashboard(hybrid, save=<span class="st">"dashboard.png"</span>)</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ MODELS ═══════════════════ -->
+<section class="models" id="models">
+  <div class="container">
+    <h2>Models</h2>
+    <table class="styled-table">
+      <thead>
+        <tr><th>#</th><th>Model</th><th>Type</th><th>Class</th><th>Paper</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Pooled OLS</td><td>Linear</td><td><code>PooledOLS</code></td><td>Classical</td></tr>
+        <tr><td>2</td><td>Fixed Effects (within)</td><td>Linear</td><td><code>FixedEffects</code></td><td>Classical</td></tr>
+        <tr><td>3</td><td>Random Effects (Swamy–Arora)</td><td>Linear</td><td><code>RandomEffects</code></td><td>Classical</td></tr>
+        <tr><td>4</td><td>Mundlak (CRE)</td><td>Linear</td><td><code>Mundlak</code></td><td>Mundlak (1978)</td></tr>
+        <tr><td>5</td><td>First Differences</td><td>Linear</td><td><code>FirstDifferences</code></td><td>Classical</td></tr>
+        <tr class="highlight-row"><td>6</td><td>Deep NN Panel</td><td>Neural</td><td><code>DNNPanel</code></td><td>Chronopoulos et al. (2023)</td></tr>
+        <tr class="highlight-row"><td>7</td><td>Interpretable NN (INN)</td><td>Neural</td><td><code>INNPanel</code></td><td>Yang, Zheng &amp; E (2020)</td></tr>
+        <tr class="highlight-row"><td>8</td><td>Hybrid FE + DNN</td><td>Semi-parametric</td><td><code>HybridPanel</code></td><td>mlpaneldata</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════ REAL DATA RESULTS ═══════════════════ -->
+<section class="results" id="results">
+  <div class="container">
+    <h2>Real Data Results</h2>
+    <p class="section-desc">Complete analysis of a 20-country × 20-year macro panel (GDP growth, investment, trade, government expenditure, population, inflation, FDI). All results from the <a href="https://github.com/merwanroudane/mlpaneldata/blob/main/mlpaneldata_complete_tutorial_executed.ipynb">executed tutorial notebook</a>.</p>
+
+    <h3>Data Exploration</h3>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_00.png" alt="Correlation Heatmap" loading="lazy">
+        <p>Correlation Matrix</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_01.png" alt="GDP Time Series" loading="lazy">
+        <p>GDP Growth by Country (2003–2022)</p>
+      </div>
+    </div>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_02.png" alt="Distributions" loading="lazy">
+        <p>Variable Distributions</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_03.png" alt="Scatter Plots" loading="lazy">
+        <p>Bivariate Relationships</p>
+      </div>
+    </div>
+
+    <h3>Pre-Estimation Tests (16+ Diagnostics)</h3>
+    <div class="table-block" id="pretests-table"></div>
+
+    <h3>Regression Table — All Linear Models</h3>
+    <div class="table-block" id="regression-table"></div>
+
+    <h3>Model Fit Summary</h3>
+    <div class="table-block" id="summary-table"></div>
+
+    <h3>Fixed Effects — Diagnostic Dashboard</h3>
+    <div class="gallery-single">
+      <img src="assets/img/fig_08.png" alt="FE Dashboard" loading="lazy">
+    </div>
+
+    <h3>Residual Diagnostics &amp; Unit Fixed Effects</h3>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_04.png" alt="FE Residuals" loading="lazy">
+        <p>Residual Diagnostics — FE</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_07.png" alt="Unit Effects" loading="lazy">
+        <p>Estimated Unit Fixed Effects</p>
+      </div>
+    </div>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_05.png" alt="QQ Plot" loading="lazy">
+        <p>Q-Q Plot — FE Residuals</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_06.png" alt="Coefficient Stability" loading="lazy">
+        <p>Coefficient Stability Across Countries</p>
+      </div>
+    </div>
+
+    <h3>Deep NN Panel (Chronopoulos et al., 2023)</h3>
+    <div class="gallery-single">
+      <img src="assets/img/fig_10.png" alt="DNN Dashboard" loading="lazy">
+      <p>9-Panel Diagnostic Dashboard — DNN Panel</p>
+    </div>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_09.png" alt="DNN Training" loading="lazy">
+        <p>Training Loss Curve</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_17.png" alt="DNN Heterogeneity" loading="lazy">
+        <p>Heterogeneity — Fitted vs Actual</p>
+      </div>
+    </div>
+
+    <h3>Partial Dependence Plots (DNN)</h3>
+    <div class="gallery-row-3">
+      <div class="gallery-item">
+        <img src="assets/img/fig_11.png" alt="PDP x1" loading="lazy">
+        <p>PDP — Investment (x1)</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_12.png" alt="PDP x2" loading="lazy">
+        <p>PDP — Trade (x2)</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_13.png" alt="PDP x5" loading="lazy">
+        <p>PDP — Inflation (x5)</p>
+      </div>
+    </div>
+
+    <h3>Feature Importance — DNN Panel</h3>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_15.png" alt="Permutation Importance" loading="lazy">
+        <p>Permutation Importance</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_16.png" alt="Gradient Importance" loading="lazy">
+        <p>Gradient × Input Importance</p>
+      </div>
+    </div>
+
+    <h3>Persistent Change Filter — Deep Dive</h3>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_18.png" alt="PCF Figure 2" loading="lazy">
+        <p>Figure 2 Reproduction (Yang et al., 2020)</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_19.png" alt="PCF k Sensitivity" loading="lazy">
+        <p>k Sensitivity Analysis (7 values)</p>
+      </div>
+    </div>
+    <div class="gallery-single">
+      <img src="assets/img/fig_20.png" alt="PCF Signals" loading="lazy">
+      <p>PCF on 5 Economic Signals — Structural Break, Trend, V-Shape, Business Cycle, Double Jump</p>
+    </div>
+    <div class="gallery-single">
+      <img src="assets/img/fig_21.png" alt="PCF Decomposition" loading="lazy">
+      <p>p(t) / q(t) / D(t) Decomposition — Understanding the Filter Internals</p>
+    </div>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_22.png" alt="PCF Learning k" loading="lazy">
+        <p>Learning k via Gradient Descent</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_23.png" alt="PCF Multi-Feature" loading="lazy">
+        <p>Multi-Feature Filtering</p>
+      </div>
+    </div>
+    <div class="gallery-single">
+      <img src="assets/img/fig_24.png" alt="PCF Real GDP" loading="lazy">
+      <p>PCF Applied to Real GDP Growth — Detecting Persistent Growth Regimes</p>
+    </div>
+
+    <h3>Interpretable NN (Yang, Zheng &amp; E, 2020)</h3>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_27.png" alt="INN Importance" loading="lazy">
+        <p>Feature Importance (|head weight|)</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_28.png" alt="INN k Values" loading="lazy">
+        <p>Learned k Values per Reduced Dimension</p>
+      </div>
+    </div>
+
+    <h3>Hybrid FE + DNN Panel</h3>
+    <div class="gallery-single">
+      <img src="assets/img/fig_30.png" alt="Hybrid Dashboard" loading="lazy">
+      <p>Diagnostic Dashboard — Hybrid Model</p>
+    </div>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_31.png" alt="Hybrid Heterogeneity" loading="lazy">
+        <p>Heterogeneity — Hybrid</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_32.png" alt="Hybrid PD" loading="lazy">
+        <p>Partial Derivatives — Hybrid</p>
+      </div>
+    </div>
+
+    <h3>Model Comparison — All Estimators</h3>
+    <div class="table-block" id="comparison-table"></div>
+    <div class="gallery-row">
+      <div class="gallery-item">
+        <img src="assets/img/fig_38.png" alt="Actual vs Fitted" loading="lazy">
+        <p>Actual vs Fitted — 3 Models</p>
+      </div>
+      <div class="gallery-item">
+        <img src="assets/img/fig_39.png" alt="R2 RMSE" loading="lazy">
+        <p>R² and RMSE Comparison</p>
+      </div>
+    </div>
+    <div class="gallery-single">
+      <img src="assets/img/fig_37.png" alt="QQ Comparison" loading="lazy">
+      <p>Q-Q Comparison — FE vs DNN vs Hybrid</p>
+    </div>
+    <div class="gallery-single">
+      <img src="assets/img/fig_33.png" alt="Importance Comparison" loading="lazy">
+      <p>Feature Importance Comparison Across Model Types</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ARCHITECTURE ═══════════════════ -->
+<section class="architecture" id="architecture">
+  <div class="container">
+    <h2>Architecture</h2>
+    <div class="arch-grid">
+      <div class="arch-card">
+        <h3>mlpaneldata/</h3>
+        <ul>
+          <li><code>data.py</code> — Simulation, balancing, lagging, description</li>
+          <li><code>utils.py</code> — Demeaning, R², AIC, BIC</li>
+          <li><code>diagnostics.py</code> — Partial derivatives, marginal effects, importance</li>
+          <li><code>plots.py</code> — 11 plot types + 9-panel dashboard</li>
+          <li><code>tables.py</code> — Publication-quality regression tables</li>
+          <li><code>reports.py</code> — Automated Markdown report builder</li>
+        </ul>
+      </div>
+      <div class="arch-card">
+        <h3>mlpaneldata/models/</h3>
+        <ul>
+          <li><code>linear.py</code> — Pooled, FE, RE, Mundlak, FD</li>
+          <li><code>filters.py</code> — PersistentChangeFilter (PyTorch)</li>
+          <li><code>inn.py</code> — Interpretable NN (Paper 1)</li>
+          <li><code>dnn_panel.py</code> — Deep NN Panel (Paper 2)</li>
+          <li><code>hybrid.py</code> — Semi-parametric Linear + NN</li>
+        </ul>
+      </div>
+      <div class="arch-card">
+        <h3>mlpaneldata/tests/</h3>
+        <ul>
+          <li><code>pretests.py</code> — 16+ pre-estimation tests</li>
+          <li><code>posttests.py</code> — 8 post-estimation tests</li>
+          <li>VIF, Hausman, Pesaran CD, IPS, LLC, CIPS, RESET, ...</li>
+          <li>Diebold–Mariano, Clark–West forecast comparison</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PAPERS ═══════════════════ -->
+<section class="papers" id="papers">
+  <div class="container">
+    <h2>Papers Implemented</h2>
+    <div class="paper-grid">
+      <div class="paper-card">
+        <div class="paper-num">Paper 1</div>
+        <h3>Interpretable Neural Networks for Panel Data Analysis in Economics</h3>
+        <p class="paper-authors">Yang, Y., Zheng, Z. &amp; E, W. (2020)</p>
+        <p>Introduces the Persistent Change Filter (PCF) — a differentiable module that captures the duration of persistent jumps in a sequence. Combined with splitting layers and sparse dimension reduction into an interpretable architecture.</p>
+        <a href="https://arxiv.org/abs/2010.05311" class="paper-link">arXiv:2010.05311 →</a>
+      </div>
+      <div class="paper-card">
+        <div class="paper-num">Paper 2</div>
+        <h3>Deep Neural Network Estimation in Panel Data Models</h3>
+        <p class="paper-authors">Chronopoulos, I., Chrysikou, K., Kapetanios, G., Mitchell, J. &amp; Raftapostolos, A. (2023)</p>
+        <p>Decomposes the panel relationship into common h(x;θ) and idiosyncratic h_i(x;θ_i) components — the non-linear analogue of heterogeneous panel models. Enables semi-structural analysis via autograd partial derivatives.</p>
+        <a href="https://arxiv.org/abs/2305.19921" class="paper-link">arXiv:2305.19921 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <h3>mlpaneldata</h3>
+        <p>Hybrid ML/Econometric Panel Data Library v0.1.0</p>
+        <p>MIT License &copy; 2026 Dr Merwan Roudane</p>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul>
+          <li><a href="https://pypi.org/project/mlpaneldata/">PyPI Package</a></li>
+          <li><a href="https://github.com/merwanroudane/mlpaneldata">GitHub Repository</a></li>
+          <li><a href="https://github.com/merwanroudane/mlpaneldata/blob/main/mlpaneldata_complete_tutorial_executed.ipynb">Tutorial Notebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Dr Merwan Roudane</p>
+        <p><a href="mailto:merwanroudane920@gmail.com">merwanroudane920@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

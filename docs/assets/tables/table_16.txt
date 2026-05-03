@@ -1,0 +1,19 @@
+
+📊 Post-Estimation Tests — DNN Panel
+| test                     |    stat |   p-value | df   | decision       |
+|--------------------------|---------|-----------|------|----------------|
+| Jarque–Bera (normality)  | 41.8097 |    0      | 2    | Non-normal     |
+| Shapiro–Wilk (normality) |  0.9688 |    0      |      | Non-normal     |
+| Ljung–Box (lag=10)       | 91.9494 |    0      | 10   | Autocorrelated |
+| Durbin–Watson            |  1.5901 |  nan      |      | OK             |
+| BP (resid het.)          |  4.5871 |    0.5978 | 6    | OK             |
+| White (resid het.)       | 20.6327 |    0.8032 |      | OK             |
+| Pesaran CD (resid)       | 30.9327 |    0      |      | Cross-sec dep. |
+
+Fit metrics:
+  N          = 400.0000
+  RMSE       = 5.4885
+  MAE        = 3.7370
+  R2         = nan
+  AIC        = nan
+  BIC        = nan

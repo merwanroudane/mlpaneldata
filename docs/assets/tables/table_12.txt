@@ -1,0 +1,21 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                 POST-ESTIMATION TESTS — FIXED EFFECTS                ║
+╚══════════════════════════════════════════════════════════════════════╝
+| test                     |     stat |   p-value | df   | decision          |
+|--------------------------|----------|-----------|------|-------------------|
+| Jarque–Bera (normality)  |  48.8843 |    0      | 2    | Non-normal        |
+| Shapiro–Wilk (normality) |   0.9543 |    0      |      | Non-normal        |
+| Ljung–Box (lag=10)       | 166.42   |    0      | 10   | Autocorrelated    |
+| Durbin–Watson            |   1.4956 |  nan      |      | AR(1)+            |
+| BP (resid het.)          |   5.1677 |    0.5225 | 6    | OK                |
+| White (resid het.)       |  25.0319 |    0.5727 |      | OK                |
+| Pesaran CD (resid)       |  35.9172 |    0      |      | Cross-sec dep.    |
+| RESET (post)             | 141.061  |    0      | 2    | Mis-specification |
+
+Fit metrics:
+  N          = 400.0000
+  RMSE       = 1.2854
+  MAE        = 0.9936
+  R2         = 0.9021
+  AIC        = 1387.9770
+  BIC        = 1491.7551

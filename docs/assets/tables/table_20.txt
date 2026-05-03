@@ -1,0 +1,5 @@
+=== Learning k via Gradient Descent ===
+  True k      : 0.8000
+  Initial k   : 0.2000
+  Learned k   : 0.7439
+  Final loss  : 0.008515

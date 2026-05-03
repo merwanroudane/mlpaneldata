@@ -1,0 +1,21 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                POST-ESTIMATION TESTS — RANDOM EFFECTS                ║
+╚══════════════════════════════════════════════════════════════════════╝
+| test                     |     stat |   p-value | df   | decision          |
+|--------------------------|----------|-----------|------|-------------------|
+| Jarque–Bera (normality)  |  10.6363 |    0.0049 | 2    | Non-normal        |
+| Shapiro–Wilk (normality) |   0.9892 |    0.0048 |      | Non-normal        |
+| Ljung–Box (lag=10)       | 844.262  |    0      | 10   | Autocorrelated    |
+| Durbin–Watson            |   0.6543 |  nan      |      | AR(1)+            |
+| BP (resid het.)          |  99.001  |    0      | 6    | Heteroskedastic   |
+| White (resid het.)       | 174.052  |    0      |      | Heteroskedastic   |
+| Pesaran CD (resid)       |  35.1965 |    0      |      | Cross-sec dep.    |
+| RESET (post)             |  31.7582 |    0      | 2    | Mis-specification |
+
+Fit metrics:
+  N          = 400.0000
+  RMSE       = 2.0527
+  MAE        = 1.5940
+  R2         = 0.7503
+  AIC        = 1724.4704
+  BIC        = 1752.4106

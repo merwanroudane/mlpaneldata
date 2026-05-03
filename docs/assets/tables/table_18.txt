@@ -1,0 +1,8 @@
+
+📊 Gradient × Input Importance — DNN Panel
+x1   3.4792
+x3   1.6950
+x4   1.2413
+x2   1.1880
+x6   0.5985
+x5   0.5812

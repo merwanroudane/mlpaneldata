@@ -1,0 +1,7 @@
+
+📋 Post-Test Comparison Across Linear Models
+============================================================
+  Pooled OLS            RMSE=1.7755  R²=0.8131
+  FE (within)           RMSE=1.2854  R²=0.9021
+  RE (Swamy)            RMSE=2.0527  R²=0.7503
+  Mundlak               RMSE=1.5968  R²=0.8489

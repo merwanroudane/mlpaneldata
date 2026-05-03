@@ -1,0 +1,7 @@
+╔════════════════════════════════════════════════════════════╗
+║        MODEL 6: DEEP NN PANEL (Chronopoulos et al.)        ║
+╚════════════════════════════════════════════════════════════╝
+Deep NN Panel (Chronopoulos et al.)
+  N = 400, params = 3253
+  hidden = [32, 32], idiosyncratic = True
+  lambda_idio = 0.001, epochs = 150

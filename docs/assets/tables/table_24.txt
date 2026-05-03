@@ -1,0 +1,19 @@
+
+📊 Post-Estimation Tests — Hybrid Model
+| test                     |     stat |   p-value | df   | decision       |
+|--------------------------|----------|-----------|------|----------------|
+| Jarque–Bera (normality)  |  23.4727 |    0      | 2    | Non-normal     |
+| Shapiro–Wilk (normality) |   0.9828 |    0.0001 |      | Non-normal     |
+| Ljung–Box (lag=10)       | 117.922  |    0      | 10   | Autocorrelated |
+| Durbin–Watson            |   1.5542 |  nan      |      | OK             |
+| BP (resid het.)          |   7.1837 |    0.3042 | 6    | OK             |
+| White (resid het.)       |  26.4457 |    0.494  |      | OK             |
+| Pesaran CD (resid)       |  24.9591 |    0      |      | Cross-sec dep. |
+
+Fit metrics:
+  N          = 400.0000
+  RMSE       = 5.5037
+  MAE        = 3.6812
+  R2         = 0.9186
+  AIC        = 1315.9441
+  BIC        = 1423.7136

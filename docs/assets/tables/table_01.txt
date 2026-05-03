@@ -1,0 +1,23 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                          PRE-ESTIMATION TEST RESULTS                         ║
+║                        mlpaneldata — Dr Merwan Roudane                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+| test                           |     stat |   p-value | df   | decision               |
+|--------------------------------|----------|-----------|------|------------------------|
+| Jarque–Bera (normality)        |  29.8263 |    0      | 2    | Non-normal             |
+| Shapiro–Wilk (normality)       |   0.9637 |    0      |      | Non-normal             |
+| Pesaran CD (cross-sec dep.)    |  34.1679 |    0      |      | Cross-sec dependence   |
+| Friedman (cross-sec dep.)      |  86.5772 |    0      | 19   | Cross-sec dep.         |
+| Frees (cross-sec dep.)         |   3.1306 |    0.0017 |      | Cross-sec dep.         |
+| F-test (FE significance)       |  17.876  |    0      | 19   | FE significant         |
+| Breusch–Pagan LM (RE)          | 351.769  |    0      | 1    | RE present             |
+| Hausman (FE vs RE)             | -50.7122 |    1      | 6    | Use RE                 |
+| Chow (poolability)             |   3.1594 |    0      | 133  | Slopes vary            |
+| Breusch–Pagan (het.)           |  14.3364 |    0.0261 | 6    | Heteroskedastic        |
+| White (het.)                   |  34.3487 |    0.1561 |      | Homoskedastic          |
+| Wooldridge (serial corr.)      |   4.6168 |    0      |      | Serial correlation     |
+| IPS (panel unit root)          | -36.3979 |    0      |      | Stationary             |
+| LLC (panel unit root)          | -16.0471 |    0      |      | Stationary             |
+| Pesaran CIPS (panel unit root) |  -4.3136 |    0.0124 |      | Stationary             |
+| Ramsey RESET (linearity)       |  32.9111 |    0      | 2    | Mis-specified (try NN) |
