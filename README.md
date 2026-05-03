@@ -5,13 +5,21 @@
 > econometric toolbox. One package — every test, every plot, every
 > diagnostic, every model.
 
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue)]()
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)]()
+[![PyPI](https://img.shields.io/pypi/v/mlpaneldata?color=blue&label=PyPI)](https://pypi.org/project/mlpaneldata/)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://pypi.org/project/mlpaneldata/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/merwanroudane/mlpaneldata/blob/main/LICENSE)
 [![Status](https://img.shields.io/badge/status-beta-orange)]()
+[![GitHub Pages](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://merwanroudane.github.io/mlpaneldata/)
 
 **Author** : Dr Merwan Roudane
 **Email**  : <merwanroudane920@gmail.com>
 **GitHub** : <https://github.com/merwanroudane/mlpaneldata>
+**PyPI**   : <https://pypi.org/project/mlpaneldata/>
+**Docs**   : <https://merwanroudane.github.io/mlpaneldata/>
+
+```bash
+pip install mlpaneldata
+```
 
 ---
 
